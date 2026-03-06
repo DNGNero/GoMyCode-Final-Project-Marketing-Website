@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Destinations | Marvel Travels</title>
+  <link rel="icon" type="image/png" href="../assets/images/marvel_travel.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              700: '#1e40af',
+              800: '#2563eb',
+              900: '#1e3a8a',
+            },
+            amber: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            gold: '#3b82f6'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/marvel.css">
+</head>
+
+<body class="bg-gray-50 text-slate-900 overflow-x-hidden">
+  <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200/50" aria-label="Primary navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="../index.html" class="flex items-center space-x-3 group">
+          <div class="bg-navy-800 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-300">
+            <img src="../assets/images/marvel_travel.png" alt="Marvel Travels" class="h-8 w-8 invert">
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-navy-900">MARVEL <span
+              class="text-gold underline decoration-gold decoration-2 underline-offset-4">TRAVELS</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-10">
+          <a href="../index.html"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Home</a>
+          <a href="destinations.html"
+            class="nav-link-pill is-active text-blue-600 font-semibold transition-colors">Destinations</a>
+          <a href="../index.html#about"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Why Us</a>
+          <div class="relative custom-currency-dropdown group z-50">
+            <button type="button"
+              class="currency-btn flex items-center space-x-1 bg-slate-50 hover:bg-slate-100 text-navy-900 font-bold py-2 px-3 rounded-xl transition-all border border-gray-200 shadow-sm">
+              <span class="currency-label text-sm">USD ($)</span>
+              <i class="fas fa-chevron-down text-[10px] opacity-70"></i>
+            </button>
+            <div
+              class="currency-menu dropdown-menu absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-xl border border-gray-100 origin-top-right">
+              <div class="p-2 space-y-1">
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="USD">USD ($)</button>
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="EUR">EUR (€)</button>
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="GBP">GBP (£)</button>
+              </div>
+            </div>
+          </div>
+          <div id="authDesktop" class="flex items-center space-x-4 pl-6 border-l border-gray-200">
+            <a href="auth/login.html" class="text-navy-900 font-bold hover:text-navy-800">Sign In</a>
+            <a href="auth/signup.html"
+              class="bg-navy-800 text-white px-8 py-3 rounded-full font-bold hover:bg-navy-900 shadow-lg shadow-navy-900/20 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-button" class="md:hidden text-navy-900 p-2">
+          <i class="fas fa-bars-staggered text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu"
+        class="hidden md:hidden pb-6 pt-4 border-t border-gray-200/50 absolute w-full bg-white/95 backdrop-blur-xl shadow-2xl left-0 top-full">
+        <div class="flex flex-col space-y-4 px-4">
+          <a href="../index.html"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Home</a>
+          <a href="destinations.html" class="nav-link-pill is-active text-blue-600 font-bold">Destinations</a>
+          <a href="../index.html#about"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Why Us</a>
+          <hr class="border-gray-200">
+          <div id="authMobile" class="flex flex-col space-y-4">
+            <a href="auth/login.html"
+              class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Sign In</a>
+            <a href="auth/signup.html"
+              class="bg-navy-800 text-white text-center px-6 py-3 rounded-full font-bold hover:bg-navy-900 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+
+          <div class="border-t border-gray-200 pt-4 mt-2">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Currency</label>
+            <div class="relative custom-currency-dropdown z-50">
+              <button type="button"
+                class="currency-btn w-full flex items-center justify-between bg-slate-50 border border-gray-200 rounded-xl px-4 py-3 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-navy-800">
+                <span class="currency-label font-bold text-navy-900">USD ($)</span>
+                <i class="fas fa-chevron-down text-gray-400"></i>
+              </button>
+              <div
+                class="currency-menu mt-2 bg-white rounded-xl shadow-md border border-gray-100 opacity-0 scale-95 hidden transition-all origin-top">
+                <div class="p-2 space-y-1">
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="USD">USD ($)</button>
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="EUR">EUR (€)</button>
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="GBP">GBP (£)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 z-10 hero-overlay"></div>
+        <div class="hero-gradient absolute inset-0"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div class="max-w-3xl animate-float" data-aos="fade-up">
+          <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-8 text-shadow-glow">
+            Explore Every <br>
+            <span class="text-white">Marvel Destination</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white mb-12 max-w-xl leading-relaxed text-shadow-glow">
+            Discover our full destination catalog and choose your next legendary travel experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-8 pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="relative bg-white border border-gray-100 rounded-[2rem] p-4 sm:p-6 shadow-xl shadow-navy-900/5 mb-10 overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-44 h-44 bg-blue-500/10 blur-3xl rounded-full"></div>
+          <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-blue-500/10 blur-3xl rounded-full"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-4 mb-5">
+            <h3 class="text-xl font-black text-navy-900">Filter and Sort Tours</h3>
+            <span
+              class="text-xs font-black uppercase tracking-[0.2em] text-blue-600 bg-blue-50 px-3 py-2 rounded-full border border-blue-100">Smart
+              Browse</span>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap gap-2 mb-4">
+            <button type="button"
+              class="quick-filter-btn px-3 py-2 rounded-full bg-blue-50 text-blue-700 font-bold text-xs tracking-wide border border-blue-100 transition-colors"
+              data-quick-filter="all">All tours</button>
+            <button type="button"
+              class="quick-filter-btn px-3 py-2 rounded-full bg-white text-navy-900 font-bold text-xs tracking-wide border border-gray-200 transition-colors"
+              data-quick-filter="europe">Europe</button>
+            <button type="button"
+              class="quick-filter-btn px-3 py-2 rounded-full bg-white text-navy-900 font-bold text-xs tracking-wide border border-gray-200 transition-colors"
+              data-quick-filter="asia">Asia</button>
+            <button type="button"
+              class="quick-filter-btn px-3 py-2 rounded-full bg-white text-navy-900 font-bold text-xs tracking-wide border border-gray-200 transition-colors"
+              data-quick-filter="middle-east">Middle East</button>
+            <button type="button"
+              class="quick-filter-btn px-3 py-2 rounded-full bg-white text-navy-900 font-bold text-xs tracking-wide border border-gray-200 transition-colors"
+              data-quick-filter="islands">Islands</button>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="transition-all duration-300 hover:-translate-y-0.5">
+              <label for="tourSearchFilter"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Search</label>
+              <div class="relative">
+                <i class="fas fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input id="tourSearchFilter" type="text" placeholder="Paris, Dubai, Bali..."
+                  class="w-full bg-slate-50 border border-gray-200 rounded-2xl pl-11 pr-4 py-3 font-semibold focus:ring-2 focus:ring-navy-800 focus:border-navy-800 outline-none transition-all">
+              </div>
+            </div>
+            <div class="transition-all duration-300 hover:-translate-y-0.5">
+              <label for="regionFilter"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Filter By Region</label>
+              <div class="relative group select-dropdown-wrap">
+                <i
+                  class="fas fa-earth-americas absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none transition-all duration-300 group-hover:text-navy-800 group-focus-within:text-navy-800 group-focus-within:scale-110"></i>
+                <i
+                  class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none transition-transform duration-300 group-hover:text-navy-700 group-focus-within:rotate-180 group-focus-within:text-navy-800"></i>
+                <select id="regionFilter"
+                  class="w-full bg-slate-50 hover:bg-white border border-gray-200 rounded-2xl pl-11 pr-10 py-3 font-semibold focus:ring-2 focus:ring-navy-800 focus:border-navy-800 outline-none appearance-none cursor-pointer transition-all duration-300">
+                  <option value="all">All Regions</option>
+                  <option value="europe">Europe</option>
+                  <option value="asia">Asia</option>
+                  <option value="middle-east">Middle East</option>
+                  <option value="islands">Islands</option>
+                </select>
+              </div>
+            </div>
+            <div class="transition-all duration-300 hover:-translate-y-0.5">
+              <label for="durationFilter"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Filter By Duration</label>
+              <div class="relative group select-dropdown-wrap">
+                <i
+                  class="fas fa-clock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none transition-all duration-300 group-hover:text-navy-800 group-focus-within:text-navy-800 group-focus-within:scale-110"></i>
+                <i
+                  class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none transition-transform duration-300 group-hover:text-navy-700 group-focus-within:rotate-180 group-focus-within:text-navy-800"></i>
+                <select id="durationFilter"
+                  class="w-full bg-slate-50 hover:bg-white border border-gray-200 rounded-2xl pl-11 pr-10 py-3 font-semibold focus:ring-2 focus:ring-navy-800 focus:border-navy-800 outline-none appearance-none cursor-pointer transition-all duration-300">
+                  <option value="all">All Durations</option>
+                  <option value="short">Up to 5 Days</option>
+                  <option value="medium">6 Days</option>
+                  <option value="long">7+ Days</option>
+                </select>
+              </div>
+            </div>
+            <div class="transition-all duration-300 hover:-translate-y-0.5">
+              <label for="sortBy" class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Sort
+                By</label>
+              <div class="relative group select-dropdown-wrap">
+                <i
+                  class="fas fa-arrow-down-wide-short absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none transition-all duration-300 group-hover:text-navy-800 group-focus-within:text-navy-800 group-focus-within:scale-110"></i>
+                <i
+                  class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none transition-transform duration-300 group-hover:text-navy-700 group-focus-within:rotate-180 group-focus-within:text-navy-800"></i>
+                <select id="sortBy"
+                  class="w-full bg-slate-50 hover:bg-white border border-gray-200 rounded-2xl pl-11 pr-10 py-3 font-semibold focus:ring-2 focus:ring-navy-800 focus:border-navy-800 outline-none appearance-none cursor-pointer transition-all duration-300">
+                  <option value="featured">Featured</option>
+                  <option value="price-low-high">Price: Low to High</option>
+                  <option value="price-high-low">Price: High to Low</option>
+                  <option value="rating-high-low">Rating: High to Low</option>
+                  <option value="name-a-z">Name: A to Z</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="relative z-10 mt-5 pt-4 border-t border-gray-100 flex items-center justify-between gap-4">
+            <p class="text-sm font-bold text-slate-500"><span id="resultsCount">6</span> tours found</p>
+            <button id="clearFiltersBtn" type="button"
+              class="text-sm font-black text-navy-900 hover:text-blue-600 transition-colors">
+              Clear Filters
+            </button>
+          </div>
+        </div>
+
+        <div id="toursGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <article id="paris-france"
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift transition-all duration-500 ease-out opacity-100 translate-y-0 scale-100"
+            data-aos="fade-up" data-region="europe" data-duration="5" data-rating="4.9">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black text-navy-900 mb-2">Paris, France</h3>
+              <p class="text-gray-500 mb-6">Luxury culture route with private museum access and Seine dining.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black text-navy-900" data-base-price="1299">$1,299</span>
+                <a href="tours/Paris City Tour.html"
+                  class="bg-navy-800 text-white px-5 py-3 rounded-full font-bold hover:bg-amber-500 transition-colors">View
+                  Tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="maldives"
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift transition-all duration-500 ease-out opacity-100 translate-y-0 scale-100"
+            data-aos="fade-up" data-region="islands" data-duration="7" data-rating="5.0">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black text-navy-900 mb-2">Maldives</h3>
+              <p class="text-gray-500 mb-6">Private island villas with curated ocean adventures.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black text-navy-900" data-base-price="2450">$2,450</span>
+                <a href="tours/Maldives Tour.html"
+                  class="bg-navy-800 text-white px-5 py-3 rounded-full font-bold hover:bg-amber-500 transition-colors">View
+                  Tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="switzerland"
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift transition-all duration-500 ease-out opacity-100 translate-y-0 scale-100"
+            data-aos="fade-up" data-region="europe" data-duration="6" data-rating="4.8">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black text-navy-900 mb-2">Swiss Alps</h3>
+              <p class="text-gray-500 mb-6">Scenic glacier routes and premium alpine adventure planning.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black text-navy-900" data-base-price="1890">$1,890</span>
+                <a href="tours/Switzerland Tour.html"
+                  class="bg-navy-800 text-white px-5 py-3 rounded-full font-bold hover:bg-amber-500 transition-colors">View
+                  Tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="tokyo-japan"
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift transition-all duration-500 ease-out opacity-100 translate-y-0 scale-100"
+            data-aos="fade-up" data-region="asia" data-duration="6" data-rating="4.9">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black text-navy-900 mb-2">Tokyo, Japan</h3>
+              <p class="text-gray-500 mb-6">Neon nightlife, culinary masters, and high-end city curation.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black text-navy-900" data-base-price="2190">$2,190</span>
+                <a href="tours/Tokyo Tour.html"
+                  class="bg-navy-800 text-white px-5 py-3 rounded-full font-bold hover:bg-amber-500 transition-colors">View
+                  Tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="dubai-uae"
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift transition-all duration-500 ease-out opacity-100 translate-y-0 scale-100"
+            data-aos="fade-up" data-region="middle-east" data-duration="5" data-rating="4.8">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black text-navy-900 mb-2">Dubai, UAE</h3>
+              <p class="text-gray-500 mb-6">Skyline luxury, premium hospitality, and private desert expeditions.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black text-navy-900" data-base-price="1990">$1,990</span>
+                <a href="tours/Dubai Tour.html"
+                  class="bg-navy-800 text-white px-5 py-3 rounded-full font-bold hover:bg-amber-500 transition-colors">View
+                  Tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="bali-indonesia"
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift transition-all duration-500 ease-out opacity-100 translate-y-0 scale-100"
+            data-aos="fade-up" data-region="asia" data-duration="6" data-rating="4.9">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black text-navy-900 mb-2">Bali, Indonesia</h3>
+              <p class="text-gray-500 mb-6">Tropical wellness retreats and curated island escapes.</p>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-black text-navy-900" data-base-price="1740">$1,740</span>
+                <a href="tours/Bali Tour.html"
+                  class="bg-navy-800 text-white px-5 py-3 rounded-full font-bold hover:bg-amber-500 transition-colors">View
+                  Tour</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p id="noResultsMessage" class="hidden mt-10 text-center text-navy-900 font-bold text-lg">No tours match the
+          selected filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white pt-24 pb-12 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 lg:col-span-1">
+          <a href="../index.html" class="flex items-center space-x-3 mb-8">
+            <img src="../assets/images/marvel_travel.png" class="h-10 w-10">
+            <span class="text-xl font-black text-navy-900 tracking-tighter uppercase">Marvel <span
+                class="text-blue-500">Travels</span></span>
+          </a>
+          <p class="text-gray-500 leading-relaxed">
+            Curating legendary travel experiences for sophisticated adventurers worldwide.
+          </p>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Destinations</h5>
+          <ul class="space-y-4 text-gray-500">
+            <li><a href="destinations.html" class="hover:text-amber-500 transition-colors">Europe</a></li>
+            <li><a href="destinations.html" class="hover:text-amber-500 transition-colors">Asia Minor</a></li>
+            <li><a href="destinations.html" class="hover:text-amber-500 transition-colors">Americas</a></li>
+            <li><a href="destinations.html" class="hover:text-amber-500 transition-colors">Arctic Circle</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Company</h5>
+          <ul class="space-y-4 text-gray-500">
+            <li><a href="#" class="hover:text-amber-500 transition-colors">About Us</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Impact</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Newsletter</h5>
+          <p class="text-gray-500 mb-6 font-medium">Get exclusive offers & travel guides.</p>
+          <div class="flex">
+            <input type="text" placeholder="Email address"
+              class="bg-gray-100 border-none rounded-l-xl px-4 py-3 w-full focus:ring-2 focus:ring-navy-800 outline-none">
+            <button class="bg-navy-800 text-white px-6 py-3 rounded-r-xl hover:bg-navy-900 transition-all">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-gray-400 text-sm">(c) 2026 Marvel Travels. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/marvel.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-out-quad'
+    });
+
+    (function setupToursFiltering() {
+      const toursGrid = document.getElementById('toursGrid');
+      if (!toursGrid) return;
+
+      const searchInput = document.getElementById('tourSearchFilter');
+      const regionFilter = document.getElementById('regionFilter');
+      const durationFilter = document.getElementById('durationFilter');
+      const sortBy = document.getElementById('sortBy');
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      const resultsCount = document.getElementById('resultsCount');
+      const noResultsMessage = document.getElementById('noResultsMessage');
+      const quickFilterButtons = Array.from(document.querySelectorAll('.quick-filter-btn'));
+
+      const tourCards = Array.from(toursGrid.querySelectorAll('.dest-card'));
+      const originalOrder = new Map(tourCards.map((card, idx) => [card.id, idx]));
+      let countPulseTimer;
+
+      function hideCard(card) {
+        if (card.dataset.hideTimer) {
+          clearTimeout(Number(card.dataset.hideTimer));
+        }
+        card.classList.add('opacity-0', 'translate-y-2', 'scale-95', 'pointer-events-none');
+        const timer = setTimeout(() => {
+          card.classList.add('hidden');
+        }, 220);
+        card.dataset.hideTimer = String(timer);
+      }
+
+      function showCard(card, delay) {
+        if (card.dataset.hideTimer) {
+          clearTimeout(Number(card.dataset.hideTimer));
+        }
+        card.classList.remove('hidden', 'pointer-events-none');
+        card.classList.add('opacity-0', 'translate-y-2', 'scale-95');
+        setTimeout(() => {
+          card.classList.remove('opacity-0', 'translate-y-2', 'scale-95');
+          card.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+        }, delay);
+      }
+
+      function durationMatches(cardDuration, selectedDuration) {
+        if (selectedDuration === 'all') return true;
+        const days = Number(cardDuration);
+        if (selectedDuration === 'short') return days <= 5;
+        if (selectedDuration === 'medium') return days === 6;
+        if (selectedDuration === 'long') return days >= 7;
+        return true;
+      }
+
+      function sortCards(cards, sortValue) {
+        const sorted = [...cards];
+        sorted.sort((a, b) => {
+          const aPrice = Number(a.querySelector('[data-base-price]')?.getAttribute('data-base-price') || 0);
+          const bPrice = Number(b.querySelector('[data-base-price]')?.getAttribute('data-base-price') || 0);
+          const aRating = Number(a.getAttribute('data-rating') || 0);
+          const bRating = Number(b.getAttribute('data-rating') || 0);
+          const aName = (a.querySelector('h3')?.textContent || '').trim();
+          const bName = (b.querySelector('h3')?.textContent || '').trim();
+
+          if (sortValue === 'price-low-high') return aPrice - bPrice;
+          if (sortValue === 'price-high-low') return bPrice - aPrice;
+          if (sortValue === 'rating-high-low') return bRating - aRating;
+          if (sortValue === 'name-a-z') return aName.localeCompare(bName);
+          return (originalOrder.get(a.id) || 0) - (originalOrder.get(b.id) || 0);
+        });
+        return sorted;
+      }
+
+      function applyFiltersAndSort() {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        const region = regionFilter?.value || 'all';
+        const duration = durationFilter?.value || 'all';
+        const sortValue = sortBy?.value || 'featured';
+
+        const filtered = tourCards.filter((card) => {
+          const cardName = (card.querySelector('h3')?.textContent || '').toLowerCase();
+          const cardRegion = card.getAttribute('data-region') || '';
+          const cardDuration = card.getAttribute('data-duration') || '';
+
+          const queryMatches = !query || cardName.includes(query);
+          const regionMatches = region === 'all' || cardRegion === region;
+          const durationOk = durationMatches(cardDuration, duration);
+
+          return queryMatches && regionMatches && durationOk;
+        });
+
+        const sorted = sortCards(filtered, sortValue);
+        tourCards.forEach((card) => hideCard(card));
+        sorted.forEach((card, idx) => {
+          toursGrid.appendChild(card);
+          showCard(card, idx * 45);
+        });
+
+        if (resultsCount) {
+          resultsCount.textContent = String(sorted.length);
+          resultsCount.classList.add('scale-110', 'text-navy-900', 'transition-all', 'duration-200');
+          if (countPulseTimer) clearTimeout(countPulseTimer);
+          countPulseTimer = setTimeout(() => {
+            resultsCount.classList.remove('scale-110', 'text-navy-900');
+          }, 220);
+        }
+        if (noResultsMessage) noResultsMessage.classList.toggle('hidden', sorted.length > 0);
+      }
+
+      function triggerSelectOpenAnimation(selectEl) {
+        const wrap = selectEl?.closest('.select-dropdown-wrap');
+        if (!wrap) return;
+        wrap.classList.remove('dropdown-opening');
+        void wrap.offsetWidth;
+        wrap.classList.add('dropdown-opening');
+      }
+
+      [searchInput, regionFilter, durationFilter, sortBy].forEach((el) => {
+        if (!el) return;
+        const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(eventName, applyFiltersAndSort);
+      });
+
+      [regionFilter, durationFilter, sortBy].forEach((selectEl) => {
+        if (!selectEl) return;
+        selectEl.addEventListener('mousedown', () => triggerSelectOpenAnimation(selectEl));
+        selectEl.addEventListener('focus', () => triggerSelectOpenAnimation(selectEl));
+        selectEl.addEventListener('blur', () => {
+          const wrap = selectEl.closest('.select-dropdown-wrap');
+          wrap?.classList.remove('dropdown-opening');
+        });
+      });
+
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          if (regionFilter) regionFilter.value = 'all';
+          if (durationFilter) durationFilter.value = 'all';
+          if (sortBy) sortBy.value = 'featured';
+          quickFilterButtons.forEach((btn) => {
+            const isAll = btn.getAttribute('data-quick-filter') === 'all';
+            btn.classList.toggle('bg-blue-50', isAll);
+            btn.classList.toggle('text-blue-700', isAll);
+            btn.classList.toggle('border-blue-100', isAll);
+            btn.classList.toggle('bg-white', !isAll);
+            btn.classList.toggle('text-navy-900', !isAll);
+            btn.classList.toggle('border-gray-200', !isAll);
+          });
+          applyFiltersAndSort();
+        });
+      }
+
+      quickFilterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const region = btn.getAttribute('data-quick-filter') || 'all';
+          if (regionFilter) {
+            regionFilter.value = region;
+          }
+          quickFilterButtons.forEach((otherBtn) => {
+            const active = otherBtn === btn;
+            otherBtn.classList.toggle('bg-blue-50', active);
+            otherBtn.classList.toggle('text-blue-700', active);
+            otherBtn.classList.toggle('border-blue-100', active);
+            otherBtn.classList.toggle('bg-white', !active);
+            otherBtn.classList.toggle('text-navy-900', !active);
+            otherBtn.classList.toggle('border-gray-200', !active);
+          });
+          applyFiltersAndSort();
+        });
+      });
+
+      applyFiltersAndSort();
+    })();
+  </script>
+</body>
+
+</html>

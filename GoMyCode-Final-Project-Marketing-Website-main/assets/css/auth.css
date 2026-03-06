@@ -1,0 +1,160 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap");
+
+:root {
+  --primary: #2563eb;
+  --accent: #3b82f6;
+  --bg-dark: #0f172a;
+  --text-light: #f1f5f9;
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(800px 320px at 10% 0%, rgba(37, 99, 235, 0.12), transparent 60%),
+    radial-gradient(760px 360px at 90% 100%, rgba(59, 130, 246, 0.18), transparent 62%),
+    var(--bg-dark);
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: "Sora", sans-serif;
+}
+
+/* Base background setup */
+.auth-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 20px 1rem;
+}
+
+/* Glassmorphism effect */
+.glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(241, 245, 249, 0.05));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 26px 60px -20px rgba(2, 6, 23, 0.7);
+}
+
+.input-group:focus-within label {
+  transform: translateY(-24px) scale(0.85);
+  color: var(--accent);
+}
+
+.input-group label {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.floating-label-input:not(:placeholder-shown)+label {
+  transform: translateY(-24px) scale(0.85);
+  color: var(--accent);
+}
+
+.btn-hover-effect {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-hover-effect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.auth-form-message {
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fadeInDown 0.25s ease-out forwards;
+}
+
+.auth-form-message-success {
+  color: #d1fae5;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.auth-form-message-error {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.custom-checkbox:checked+.checkbox-label::after {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  font-size: 10px;
+  color: white;
+}
+
+/* Dropdown Animation System */
+.dropdown-menu {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.dropdown-menu.show {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+@keyframes dropdownPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.01);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-menu.dropdown-opening.show {
+  animation: dropdownPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}

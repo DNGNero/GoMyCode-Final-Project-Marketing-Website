@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Settings | Marvel Travels</title>
+  <link rel="icon" type="image/png" href="../../assets/images/marvel_travel.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              700: '#275f71',
+              800: '#2f6f83',
+              900: '#1f4f5f',
+            },
+            amber: {
+              50: '#eefaf7',
+              100: '#d5f1eb',
+              200: '#b9e6dd',
+              300: '#97dacd',
+              400: '#79cfc2',
+              500: '#2a9d8f',
+              600: '#1f7f74',
+              700: '#17675f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../assets/css/marvel.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .field-label {
+      color: #365f69;
+      letter-spacing: 0.12em;
+    }
+
+    .field-input {
+      background: #fff;
+      border: 1px solid #9cbfc6;
+      color: #1f4f5f;
+      box-shadow: 0 1px 2px rgba(31, 79, 95, 0.12);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: #6d8f98;
+    }
+
+    .field-input:focus {
+      border-color: #2a9d8f;
+      box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.26);
+      outline: none;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+  <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200/50" aria-label="Primary navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="../../index.html" class="flex items-center space-x-3 group">
+          <div class="bg-navy-800 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-300">
+            <img src="../../assets/images/marvel_travel.png" alt="Marvel Travels" class="h-8 w-8 invert">
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-navy-900">MARVEL <span
+              class="text-amber-500 underline decoration-2 underline-offset-4">TRAVELS</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-10">
+          <a href="../../index.html"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Home</a>
+          <a href="../destinations.html"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Destinations</a>
+          <a href="../../index.html#about"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Why Us</a>
+          <div id="authDesktop" class="flex items-center space-x-4 pl-6 border-l border-gray-200">
+            <a href="../auth/login.html" class="text-navy-900 font-bold hover:text-navy-800">Sign In</a>
+            <a href="../auth/signup.html"
+              class="bg-navy-800 text-white px-8 py-3 rounded-full font-bold hover:bg-navy-900 shadow-lg shadow-navy-900/20 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+        </div>
+
+        <button id="mobile-menu-button" class="md:hidden text-navy-900 p-2">
+          <i class="fas fa-bars-staggered text-2xl"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu"
+        class="hidden md:hidden pb-6 pt-4 border-t border-gray-200/50 absolute w-full bg-white/95 backdrop-blur-xl shadow-2xl left-0 top-full">
+        <div class="flex flex-col space-y-4 px-4">
+          <a href="../../index.html"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Home</a>
+          <a href="../destinations.html"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Destinations</a>
+          <a href="../../index.html#about"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Why Us</a>
+          <hr class="border-gray-200">
+          <div id="authMobile" class="flex flex-col space-y-4">
+            <a href="../auth/login.html"
+              class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Sign In</a>
+            <a href="../auth/signup.html"
+              class="bg-navy-800 text-white text-center px-6 py-3 rounded-full font-bold hover:bg-navy-900 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative pt-32 pb-16 lg:pt-44 lg:pb-24 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-blue-900"></div>
+    <div class="absolute -top-20 -right-20 w-72 h-72 bg-amber-500/20 blur-3xl rounded-full"></div>
+    <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-blue-400/20 blur-3xl rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <span class="text-white font-bold uppercase tracking-[0.3em] text-sm mb-4 block">Account Center</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-6">Profile Settings</h1>
+        <p class="text-white text-lg leading-relaxed">Customize traveler identity, communication preferences, emergency
+          details, and account security in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 -mt-8 relative z-20">
+    <form id="profileSettingsForm" class="space-y-8">
+      <section
+        class="bg-gradient-to-br from-white to-blue-50/70 rounded-[2rem] border border-blue-100 shadow-xl shadow-navy-900/10 p-6 sm:p-8 transition-transform hover:-translate-y-0.5">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-navy-900 flex items-center gap-3">
+            <span class="h-10 w-10 rounded-xl bg-navy-800 text-white flex items-center justify-center"><i
+                class="fas fa-user"></i></span>
+            Personal Information
+          </h2>
+          <span
+            class="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-navy-700/70">Identity</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="displayName" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Display
+              Name</label>
+            <input id="displayName" type="text" class="field-input w-full rounded-xl px-4 py-3"
+              placeholder="Enter your full name" required>
+          </div>
+          <div>
+            <label for="profileEmail"
+              class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Email</label>
+            <input id="profileEmail" type="email"
+              class="w-full bg-slate-100 border border-gray-200 rounded-xl px-4 py-3 text-slate-500" disabled>
+          </div>
+          <div>
+            <label for="phone" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Phone</label>
+            <input id="phone" type="tel" class="field-input w-full rounded-xl px-4 py-3" placeholder="+1 555 123 4567">
+          </div>
+          <div>
+            <label for="country"
+              class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Country</label>
+            <input id="country" type="text" class="field-input w-full rounded-xl px-4 py-3" placeholder="Your country">
+          </div>
+          <div>
+            <label for="city" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">City</label>
+            <input id="city" type="text" class="field-input w-full rounded-xl px-4 py-3" placeholder="Your city">
+          </div>
+          <div>
+            <label for="language"
+              class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Language</label>
+            <select id="language" class="field-input w-full rounded-xl px-4 py-3">
+              <option>English</option>
+              <option>French</option>
+              <option>Spanish</option>
+              <option>German</option>
+              <option>Arabic</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="bg-gradient-to-br from-white to-amber-50/70 rounded-[2rem] border border-amber-100 shadow-xl shadow-amber-500/10 p-6 sm:p-8 transition-transform hover:-translate-y-0.5">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-navy-900 flex items-center gap-3">
+            <span class="h-10 w-10 rounded-xl bg-amber-500 text-white flex items-center justify-center"><i
+                class="fas fa-compass"></i></span>
+            Travel Preferences
+          </h2>
+          <span
+            class="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700/80">Journey</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="timezone"
+              class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Timezone</label>
+            <select id="timezone" class="field-input w-full rounded-xl px-4 py-3">
+              <option value="UTC">UTC</option>
+              <option value="America/New_York">America/New_York</option>
+              <option value="Europe/Paris">Europe/Paris</option>
+              <option value="Asia/Dubai">Asia/Dubai</option>
+            </select>
+          </div>
+          <div>
+            <label for="travelStyle" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Travel
+              Style</label>
+            <select id="travelStyle" class="field-input w-full rounded-xl px-4 py-3">
+              <option>Luxury</option>
+              <option>Adventure</option>
+              <option>Relaxation</option>
+              <option>Family</option>
+            </select>
+          </div>
+          <div>
+            <label for="seatPreference" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Seat
+              Preference</label>
+            <select id="seatPreference" class="field-input w-full rounded-xl px-4 py-3">
+              <option>Window</option>
+              <option>Aisle</option>
+              <option>No preference</option>
+            </select>
+          </div>
+          <div>
+            <label for="dietaryNotes" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Dietary
+              Notes</label>
+            <input id="dietaryNotes" type="text" class="field-input w-full rounded-xl px-4 py-3"
+              placeholder="Vegan, halal, allergies...">
+          </div>
+        </div>
+        <div class="mt-5">
+          <label for="bio" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Travel Bio</label>
+          <textarea id="bio" rows="4" class="field-input w-full rounded-xl px-4 py-3"
+            placeholder="Tell us what kind of experiences you love."></textarea>
+        </div>
+      </section>
+
+      <section
+        class="bg-gradient-to-br from-white to-navy-50/70 rounded-[2rem] border border-blue-100 shadow-xl shadow-navy-900/10 p-6 sm:p-8 transition-transform hover:-translate-y-0.5">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-navy-900 flex items-center gap-3">
+            <span class="h-10 w-10 rounded-xl bg-navy-900 text-white flex items-center justify-center"><i
+                class="fas fa-bell"></i></span>
+            Notifications
+          </h2>
+          <span
+            class="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-navy-700/70">Alerts</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label
+            class="flex items-center justify-between border border-gray-200 bg-white rounded-xl p-4 hover:border-amber-300 transition">
+            <span class="font-semibold">Booking Emails</span>
+            <input id="notifBooking" type="checkbox"
+              class="h-5 w-5 text-amber-500 rounded border-gray-300 focus:ring-amber-500 focus:ring-2">
+          </label>
+          <label
+            class="flex items-center justify-between border border-gray-200 bg-white rounded-xl p-4 hover:border-amber-300 transition">
+            <span class="font-semibold">Promotions</span>
+            <input id="notifPromotions" type="checkbox"
+              class="h-5 w-5 text-amber-500 rounded border-gray-300 focus:ring-amber-500 focus:ring-2">
+          </label>
+          <label
+            class="flex items-center justify-between border border-gray-200 bg-white rounded-xl p-4 hover:border-amber-300 transition">
+            <span class="font-semibold">SMS Trip Updates</span>
+            <input id="notifSms" type="checkbox"
+              class="h-5 w-5 text-amber-500 rounded border-gray-300 focus:ring-amber-500 focus:ring-2">
+          </label>
+          <label
+            class="flex items-center justify-between border border-gray-200 bg-white rounded-xl p-4 hover:border-amber-300 transition">
+            <span class="font-semibold">Security Alerts</span>
+            <input id="notifSecurity" type="checkbox"
+              class="h-5 w-5 text-amber-500 rounded border-gray-300 focus:ring-amber-500 focus:ring-2">
+          </label>
+        </div>
+      </section>
+
+      <section
+        class="bg-gradient-to-br from-white to-amber-50/50 rounded-[2rem] border border-amber-100 shadow-xl shadow-amber-500/10 p-6 sm:p-8 transition-transform hover:-translate-y-0.5">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-navy-900 flex items-center gap-3">
+            <span class="h-10 w-10 rounded-xl bg-amber-500 text-white flex items-center justify-center"><i
+                class="fas fa-phone-volume"></i></span>
+            Emergency Contact
+          </h2>
+          <span
+            class="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700/80">Safety</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="emergencyContactName"
+              class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Contact Name</label>
+            <input id="emergencyContactName" type="text" class="field-input w-full rounded-xl px-4 py-3"
+              placeholder="Full contact name">
+          </div>
+          <div>
+            <label for="emergencyContactPhone"
+              class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Contact Phone</label>
+            <input id="emergencyContactPhone" type="tel" class="field-input w-full rounded-xl px-4 py-3"
+              placeholder="+1 555 111 2222">
+          </div>
+        </div>
+      </section>
+
+      <div class="flex justify-end">
+        <button id="saveProfileBtn" type="submit"
+          class="bg-navy-800 hover:bg-navy-900 text-white font-bold px-8 py-3 rounded-xl shadow-lg shadow-navy-900/20">Save
+          Profile</button>
+      </div>
+    </form>
+
+    <form id="passwordSettingsForm"
+      class="mt-8 bg-gradient-to-br from-white to-navy-50/70 rounded-[2rem] border border-blue-100 shadow-xl shadow-navy-900/10 p-6 sm:p-8 transition-transform hover:-translate-y-0.5">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-black text-navy-900 flex items-center gap-3">
+          <span class="h-10 w-10 rounded-xl bg-navy-800 text-white flex items-center justify-center"><i
+              class="fas fa-shield-halved"></i></span>
+          Security
+        </h2>
+        <span
+          class="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-navy-700/70">Protection</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div>
+          <label for="currentPassword"
+            class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Current Password</label>
+          <input id="currentPassword" type="password" class="field-input w-full rounded-xl px-4 py-3"
+            placeholder="Current password" required>
+        </div>
+        <div>
+          <label for="newPassword" class="field-label block text-xs font-bold uppercase tracking-widest mb-2">New
+            Password</label>
+          <input id="newPassword" type="password" class="field-input w-full rounded-xl px-4 py-3"
+            placeholder="At least 6 characters" required>
+        </div>
+        <div>
+          <label for="confirmNewPassword"
+            class="field-label block text-xs font-bold uppercase tracking-widest mb-2">Confirm New Password</label>
+          <input id="confirmNewPassword" type="password" class="field-input w-full rounded-xl px-4 py-3"
+            placeholder="Repeat new password" required>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button type="submit"
+          class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg shadow-amber-500/20">Update
+          Password</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/marvel.js"></script>
+</body>
+
+</html>

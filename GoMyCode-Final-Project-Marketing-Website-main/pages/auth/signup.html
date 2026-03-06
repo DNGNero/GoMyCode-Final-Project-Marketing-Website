@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Marvel Travels</title>
+    <link rel="icon" type="image/png" href="../../assets/images/marvel_travel.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            700: '#275f71',
+                            800: '#2f6f83',
+                            900: '#1f4f5f',
+                        },
+                        amber: {
+                            50: '#eefaf7',
+                            100: '#d5f1eb',
+                            200: '#b9e6dd',
+                            300: '#97dacd',
+                            400: '#79cfc2',
+                            500: '#2a9d8f',
+                            600: '#1f7f74',
+                            700: '#17675f',
+                        },
+                        gold: '#2a9d8f'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/auth.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        .signup-bg {
+            background: linear-gradient(rgba(22, 68, 82, 0.58), rgba(22, 68, 82, 0.58)),
+                url('https://images.unsplash.com/photo-1469474968028-56623f02e42e') center/cover no-repeat;
+        }
+    </style>
+</head>
+
+<body class="bg-navy-900 overflow-x-hidden">
+    <!-- Animated background elements -->
+    <div
+        class="absolute top-0 left-0 w-96 h-96 bg-navy-800/20 blur-[100px] rounded-full -translate-x-1/2 -translate-y-1/2 animate-float">
+    </div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 blur-[100px] rounded-full translate-x-1/2 translate-y-1/2 animate-float"
+        style="animation-delay: -2s;"></div>
+
+    <div class="signup-bg auth-bg">
+        <!-- Back Button -->
+        <a href="../../index.html" id="backButton" data-fallback="../../index.html" data-force-fallback="true"
+            class="absolute top-4 left-4 sm:top-8 sm:left-8 flex items-center space-x-2 text-white/70 hover:text-amber-500 transition-all duration-300 z-10 group bg-white/5 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+            <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+            <span class="font-bold text-sm tracking-wide uppercase">Back</span>
+        </a>
+
+        <div class="glass-card w-full max-w-md p-6 sm:p-8 md:p-10 rounded-[2.5rem] mx-4 sm:mx-0 text-white relative overflow-hidden"
+            data-aos="fade-up" data-aos-duration="1000">
+            <!-- Decorative light effect -->
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blue-500/10 blur-[80px] rounded-full"></div>
+
+            <div class="text-center mb-8 relative z-10">
+                <div
+                    class="inline-block p-4 bg-white/5 rounded-[2rem] mb-4 backdrop-blur-md border border-white/10 group">
+                    <img src="../../assets/images/marvel_travel.png" alt="Logo" class="h-10 w-10 object-contain invert">
+                </div>
+                <h1 class="text-3xl font-black tracking-tight mb-1">Create Account</h1>
+                <p class="text-white font-medium tracking-wide text-sm">Join the Elite Circle of Explorers</p>
+            </div>
+
+            <form id="signupForm" class="space-y-4 relative z-10">
+                <!-- Name Input -->
+                <div class="input-group relative">
+                    <input type="text" id="name" name="name" placeholder=" " required
+                        class="floating-label-input w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-amber-500/50 focus:ring-4 focus:ring-amber-500/10 transition-all duration-300 placeholder-transparent text-white font-medium">
+                    <label for="name"
+                        class="absolute left-6 top-4 text-white/30 text-[10px] font-black tracking-[0.2em]">FULL
+                        NAME</label>
+                </div>
+
+                <!-- Email Input -->
+                <div class="input-group relative">
+                    <input type="email" id="email" name="email" placeholder=" " required
+                        class="floating-label-input w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-amber-500/50 focus:ring-4 focus:ring-amber-500/10 transition-all duration-300 placeholder-transparent text-white font-medium">
+                    <label for="email"
+                        class="absolute left-6 top-4 text-white/30 text-[10px] font-black tracking-[0.2em]">EMAIL
+                        ADDRESS</label>
+                </div>
+
+                <!-- Password Input -->
+                <div class="input-group relative">
+                    <input type="password" id="password" name="password" placeholder=" " required
+                        class="floating-label-input w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-amber-500/50 focus:ring-4 focus:ring-amber-500/10 transition-all duration-300 placeholder-transparent text-white font-medium">
+                    <label for="password"
+                        class="absolute left-6 top-4 text-white/30 text-[10px] font-black tracking-[0.2em]">PASSWORD</label>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group relative">
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder=" " required
+                        class="floating-label-input w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-amber-500/50 focus:ring-4 focus:ring-amber-500/10 transition-all duration-300 placeholder-transparent text-white font-medium">
+                    <label for="confirm_password"
+                        class="absolute left-6 top-4 text-white/30 text-[10px] font-black tracking-[0.2em]">CONFIRM
+                        PASSWORD</label>
+                </div>
+
+                <!-- Signup Button -->
+                <button type="submit"
+                    class="w-full bg-amber-500 hover:bg-amber-600 text-navy-900 font-black py-5 rounded-2xl transition-all duration-300 btn-hover-effect shadow-xl shadow-amber-500/20 active:scale-95 mt-6 flex items-center justify-center space-x-3">
+                    <span>CREATE ACCOUNT</span>
+                    <i class="fas fa-rocket text-sm"></i>
+                </button>
+            </form>
+
+            <p class="text-center mt-8 text-white/40 text-[10px] font-bold tracking-[0.2em] relative z-10">
+                ALREADY A MEMBER?
+                <a href="login.html"
+                    class="text-amber-500 hover:text-amber-400 font-black ml-1 underline decoration-2 underline-offset-4">SIGN
+                    IN</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="../../assets/js/auth.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-quad'
+        });
+    </script>
+</body>
+
+</html>

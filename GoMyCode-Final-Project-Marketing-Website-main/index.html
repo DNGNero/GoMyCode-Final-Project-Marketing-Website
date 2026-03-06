@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marvel Travels | Book Your Dream Adventure</title>
+  <link rel="icon" type="image/png" href="assets/images/marvel_travel.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              700: '#1e40af',
+              800: '#2563eb',
+              900: '#1e3a8a',
+            },
+            amber: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            gold: '#3b82f6'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/marvel.css">
+</head>
+
+<body class="bg-gray-50 text-slate-900 overflow-x-hidden">
+
+  <!-- Premium Navbar -->
+  <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200/50" aria-label="Primary navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="#home" class="flex items-center space-x-3 group">
+          <div class="bg-navy-800 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-300">
+            <img src="assets/images/marvel_travel.png" alt="Marvel Travels" class="h-8 w-8 invert">
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-navy-900">MARVEL <span
+              class="text-gold underline decoration-gold decoration-2 underline-offset-4">TRAVELS</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-10">
+          <a href="#home"
+            class="nav-link-pill is-active text-navy-900 hover:text-amber-500 font-semibold transition-colors">Home</a>
+          <a href="pages/destinations.html"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Destinations</a>
+          <a href="#about" class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Why
+            Us</a>
+          <div class="relative custom-currency-dropdown group z-50">
+            <button type="button"
+              class="currency-btn flex items-center space-x-1 bg-slate-50 hover:bg-slate-100 text-navy-900 font-bold py-2 px-3 rounded-xl transition-all border border-gray-200 shadow-sm">
+              <span class="currency-label text-sm">USD ($)</span>
+              <i class="fas fa-chevron-down text-[10px] opacity-70"></i>
+            </button>
+            <div
+              class="currency-menu dropdown-menu absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-xl border border-gray-100 origin-top-right">
+              <div class="p-2 space-y-1">
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="USD">USD ($)</button>
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="EUR">EUR (€)</button>
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="GBP">GBP (£)</button>
+              </div>
+            </div>
+          </div>
+          <div id="authDesktop" class="flex items-center space-x-4 pl-6 border-l border-gray-200">
+            <a href="pages/auth/login.html" class="text-navy-900 font-bold hover:text-navy-800">Sign In</a>
+            <a href="pages/auth/signup.html"
+              class="bg-navy-800 text-white px-8 py-3 rounded-full font-bold hover:bg-navy-900 shadow-lg shadow-navy-900/20 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-button" class="md:hidden text-navy-900 p-2">
+          <i class="fas fa-bars-staggered text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu"
+        class="hidden md:hidden pb-6 pt-4 border-t border-gray-200/50 absolute w-full bg-white/95 backdrop-blur-xl shadow-2xl left-0 top-full">
+        <div class="flex flex-col space-y-4 px-4">
+          <a href="#home"
+            class="nav-link-pill is-active text-navy-900 font-bold hover:text-amber-500 transition-colors">Home</a>
+          <a href="pages/destinations.html"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Destinations</a>
+          <a href="#about" class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Why
+            Us</a>
+          <hr class="border-gray-200">
+          <div id="authMobile" class="flex flex-col space-y-4">
+            <a href="pages/auth/login.html"
+              class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Sign In</a>
+            <a href="pages/auth/signup.html"
+              class="bg-navy-800 text-white text-center px-6 py-3 rounded-full font-bold hover:bg-navy-900 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+
+          <div class="border-t border-gray-200 pt-4 mt-2">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Currency</label>
+            <div class="relative custom-currency-dropdown z-50">
+              <button type="button"
+                class="currency-btn w-full flex items-center justify-between bg-slate-50 border border-gray-200 rounded-xl px-4 py-3 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-navy-800">
+                <span class="currency-label font-bold text-navy-900">USD ($)</span>
+                <i class="fas fa-chevron-down text-gray-400"></i>
+              </button>
+              <div
+                class="currency-menu mt-2 bg-white rounded-xl shadow-md border border-gray-100 opacity-0 scale-95 hidden transition-all origin-top">
+                <div class="p-2 space-y-1">
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="USD">USD ($)</button>
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="EUR">EUR (€)</button>
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="GBP">GBP (£)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section with Booking Bar -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <div class="hero-gradient absolute inset-0 z-10"></div>
+        <div class="absolute inset-0 animate-slow-pan">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=2070"
+            class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div class="max-w-3xl animate-float" data-aos="fade-up" data-aos-duration="1200">
+          <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-8 text-shadow-glow">
+            Discover Your Next <br>
+            <span class="text-white">Legendary Adventure</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white mb-12 max-w-xl leading-relaxed text-shadow-glow">
+            Experience the world's most breathtaking destinations with our handpicked luxury tours and exclusive travel
+            packages.
+          </p>
+        </div>
+
+        <!-- Floating Booking Bar -->
+        <div data-aos="zoom-in-up" data-aos-delay="400"
+          class="mt-12 lg:mt-24 p-2 bg-white/95 backdrop-blur-xl rounded-2xl lg:rounded-full shadow-2xl border border-white/20">
+          <form id="tourSearchForm" action="#" aria-label="Search tours by destination"
+            class="grid grid-cols-1 md:grid-cols-2 items-center gap-2">
+            <div class="flex items-center space-x-4 px-6 py-4 search-input-focus rounded-full group">
+              <i
+                class="fas fa-location-dot text-blue-500 text-xl group-focus-within:scale-110 transition-transform"></i>
+              <div class="flex-1">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">Destination</label>
+                <input id="tourSearchInput" type="text" list="popularDestinations" autocomplete="off"
+                  placeholder="Search Paris, Maldives, Switzerland..."
+                  class="w-full bg-transparent font-semibold focus:outline-none placeholder-gray-400">
+              </div>
+            </div>
+
+            <div class="p-2">
+              <button type="submit"
+                class="w-full bg-navy-800 text-white font-bold py-5 rounded-full hover:bg-navy-900 transition-all shadow-lg hover:shadow-navy-900/40 flex items-center justify-center space-x-3">
+                <i class="fas fa-search"></i>
+                <span>Search Tours</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <datalist id="popularDestinations">
+          <option value="Paris"></option>
+          <option value="Maldives"></option>
+          <option value="Switzerland"></option>
+          <option value="Tokyo"></option>
+          <option value="Dubai"></option>
+          <option value="Bali"></option>
+        </datalist>
+
+        <div class="mt-6 flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="520">
+          <button type="button" class="planner-chip" data-search-chip="Paris"><i
+              class="fas fa-landmark"></i><span>Paris</span></button>
+          <button type="button" class="planner-chip" data-search-chip="Maldives"><i
+              class="fas fa-water"></i><span>Maldives</span></button>
+          <button type="button" class="planner-chip" data-search-chip="Tokyo"><i
+              class="fas fa-city"></i><span>Tokyo</span></button>
+          <button type="button" class="planner-chip" data-search-chip="Bali"><i
+              class="fas fa-leaf"></i><span>Bali</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="py-16 lg:py-20 bg-white/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-blue-600 font-bold uppercase tracking-[0.28em] text-xs mb-3 block">Simple Planning</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900">Plan your trip in 3 easy steps</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <article class="how-card p-6 lg:p-7">
+            <div class="h-11 w-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+              <i class="fas fa-map-location-dot"></i>
+            </div>
+            <h3 class="text-xl font-black text-navy-900 mb-2">Pick a destination</h3>
+            <p class="text-slate-500 leading-relaxed">Browse curated tours or use quick search chips to jump straight to
+              your favorite place.</p>
+          </article>
+          <article class="how-card p-6 lg:p-7">
+            <div class="h-11 w-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3 class="text-xl font-black text-navy-900 mb-2">Choose your schedule</h3>
+            <p class="text-slate-500 leading-relaxed">Select departure date, travelers, and preferences in a clear
+              booking sidebar experience.</p>
+          </article>
+          <article class="how-card p-6 lg:p-7">
+            <div class="h-11 w-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+              <i class="fas fa-credit-card"></i>
+            </div>
+            <h3 class="text-xl font-black text-navy-900 mb-2">Confirm securely</h3>
+            <p class="text-slate-500 leading-relaxed">Complete payment in minutes and receive instant confirmation with
+              concierge-ready trip support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Destinations -->
+    <section id="destinations" class="py-24 bg-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:justify-between items-start md:items-end mb-16 gap-6"
+          data-aos="fade-up">
+          <div class="max-w-2xl">
+            <span class="text-blue-600 font-bold uppercase tracking-[0.3em] text-sm mb-4 block">Our Curation</span>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-navy-900 leading-tight">Trending Destinations</h2>
+          </div>
+          <a href="pages/destinations.html"
+            class="group text-navy-800 font-bold flex items-center space-x-2 border-b-2 border-blue-500 pb-2 hover:text-blue-600 transition-colors">
+            <span>Explore All Destinations</span>
+            <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <!-- France -->
+          <div
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift"
+            data-aos="fade-up" data-aos-delay="100">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+              <div class="absolute top-6 left-6 flex space-x-2">
+                <span
+                  class="bg-navy-900/40 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold border border-white/20">5
+                  Days</span>
+                <span class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">Featured</span>
+              </div>
+              <div class="absolute bottom-6 left-6 text-white z-10">
+                <h3 class="text-2xl font-black mb-1">Paris, France</h3>
+                <div class="flex items-center text-blue-400">
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <span class="ml-2 text-white font-bold text-xs uppercase">124 Reviews</span>
+                </div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></div>
+            </div>
+            <div class="p-8">
+              <p class="text-gray-500 leading-relaxed mb-8">
+                Experience the city of lights under our exclusive luxury program. Private Louvre access & Seine dining.
+              </p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-gray-400 text-sm font-bold block uppercase tracking-widest">Start from</span>
+                  <span class="text-2xl font-black text-navy-900" data-base-price="1299"
+                    data-price-format="{price} <span class='text-gray-400 text-xs font-normal'>/person</span>">$1,299
+                    <span class="text-gray-400 text-xs font-normal">/person</span></span>
+                </div>
+                <a href="pages/tours/Paris City Tour.html"
+                  class="bg-navy-800 text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:bg-amber-500 transition-colors shadow-lg shadow-navy-800/20 group-hover:scale-110 active:scale-95 duration-300">
+                  <i class="fas fa-chevron-right text-xl"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Maldives -->
+          <div
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift"
+            data-aos="fade-up" data-aos-delay="200">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+              <div class="absolute top-6 left-6 flex space-x-2">
+                <span
+                  class="bg-navy-900/40 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold border border-white/20">7
+                  Days</span>
+              </div>
+              <div class="absolute bottom-6 left-6 text-white z-10">
+                <h3 class="text-2xl font-black mb-1">Maldives</h3>
+                <div class="flex items-center text-blue-400">
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <span class="ml-2 text-white font-bold text-xs uppercase">89 Reviews</span>
+                </div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></div>
+            </div>
+            <div class="p-8">
+              <p class="text-gray-500 leading-relaxed mb-8">
+                The definitive luxury getaway with private overwater bungalows and direct lagoon access.
+              </p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-gray-400 text-sm font-bold block uppercase tracking-widest">Start from</span>
+                  <span class="text-2xl font-black text-navy-900" data-base-price="2450"
+                    data-price-format="{price} <span class='text-gray-400 text-xs font-normal'>/person</span>">$2,450
+                    <span class="text-gray-400 text-xs font-normal">/person</span></span>
+                </div>
+                <a href="pages/tours/Maldives Tour.html"
+                  class="bg-navy-800 text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:bg-amber-500 transition-colors shadow-lg shadow-navy-800/20 group-hover:scale-110 active:scale-95 duration-300">
+                  <i class="fas fa-chevron-right text-xl"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Switzerland -->
+          <div
+            class="dest-card group bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 hover-lift"
+            data-aos="fade-up" data-aos-delay="300">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&q=80&w=1000"
+                class="w-full h-full object-cover">
+              <div class="absolute top-6 left-6 flex space-x-2">
+                <span
+                  class="bg-navy-900/40 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-bold border border-white/20">6
+                  Days</span>
+              </div>
+              <div class="absolute bottom-6 left-6 text-white z-10">
+                <h3 class="text-2xl font-black mb-1">Swiss Alps</h3>
+                <div class="flex items-center text-blue-400">
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star text-xs"></i>
+                  <i class="fas fa-star-half-alt text-xs"></i>
+                  <span class="ml-2 text-white font-bold text-xs uppercase">204 Reviews</span>
+                </div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></div>
+            </div>
+            <div class="p-8">
+              <p class="text-gray-500 leading-relaxed mb-8">
+                A scenic train journey across the alps combined with premium glacier exploration.
+              </p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-gray-400 text-sm font-bold block uppercase tracking-widest">Start from</span>
+                  <span class="text-2xl font-black text-navy-900" data-base-price="1890"
+                    data-price-format="{price} <span class='text-gray-400 text-xs font-normal'>/person</span>">$1,890
+                    <span class="text-gray-400 text-xs font-normal">/person</span></span>
+                </div>
+                <a href="pages/tours/Switzerland Tour.html"
+                  class="bg-navy-800 text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:bg-amber-500 transition-colors shadow-lg shadow-navy-800/20 group-hover:scale-110 active:scale-95 duration-300">
+                  <i class="fas fa-chevron-right text-xl"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="about" class="py-24 bg-navy-900 text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div data-aos="fade-right">
+            <span class="text-blue-500 font-bold uppercase tracking-[0.3em] text-sm mb-4 block">Trust & Quality</span>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-8">Why Book With Marvel Travels?</h2>
+
+            <div class="space-y-8">
+              <div class="flex items-start space-x-6">
+                <div class="bg-white/10 p-4 rounded-2xl text-blue-500">
+                  <i class="fas fa-shield-halved text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Secure Payment Gateway</h4>
+                  <p class="text-gray-400">All transactions are processed through end-to-end encrypted tunnels ensuring
+                    your safety.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-6">
+                <div class="bg-white/10 p-4 rounded-2xl text-blue-500">
+                  <i class="fas fa-headset text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">24/7 Premium Support</h4>
+                  <p class="text-gray-400">Our dedicated global support team is available via concierge app during your
+                    entire trip.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-6">
+                <div class="bg-white/10 p-4 rounded-2xl text-blue-500">
+                  <i class="fas fa-hand-holding-dollar text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Best Price Guarantee</h4>
+                  <p class="text-gray-400">We partner directly with vendors to ensure you get the most premium rate
+                    available.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="stat-card p-4">
+                <p class="text-3xl font-black text-white" data-count-to="98" data-count-suffix="%">0%</p>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-blue-100/70">Satisfaction</p>
+              </div>
+              <div class="stat-card p-4">
+                <p class="text-3xl font-black text-white" data-count-to="120" data-count-suffix="+">0+</p>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-blue-100/70">Global Partners</p>
+              </div>
+              <div class="stat-card p-4">
+                <p class="text-3xl font-black text-white" data-count-to="24" data-count-suffix="/7">0/7</p>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-blue-100/70">Concierge Access</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative" data-aos="fade-left">
+            <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&q=80&w=1000"
+              class="rounded-[3rem] shadow-2xl relative z-10 animate-float" data-parallax="12">
+            <div class="absolute -top-10 -right-10 w-64 h-64 bg-blue-500/20 blur-3xl rounded-full"></div>
+            <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-500/10 blur-3xl rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white pt-24 pb-12 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 lg:col-span-1">
+          <a href="#home" class="flex items-center space-x-3 mb-8">
+            <img src="assets/images/marvel_travel.png" class="h-10 w-10">
+            <span class="text-xl font-black text-navy-900 tracking-tighter uppercase">Marvel <span
+                class="text-blue-500">Travels</span></span>
+          </a>
+          <p class="text-gray-500 leading-relaxed">
+            Curating legendary travel experiences for sophisticated adventurers worldwide.
+          </p>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Destinations</h5>
+          <ul class="space-y-4 text-gray-500">
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Europe</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Asia Minor</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Americas</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Arctic Circle</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Company</h5>
+          <ul class="space-y-4 text-gray-500">
+            <li><a href="#" class="hover:text-amber-500 transition-colors">About Us</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Impact</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-amber-500 transition-colors">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Newsletter</h5>
+          <p class="text-gray-500 mb-6 font-medium">Get exclusive offers & travel guides.</p>
+          <div class="flex">
+            <input type="text" placeholder="Email address"
+              class="bg-gray-100 border-none rounded-l-xl px-4 py-3 w-full focus:ring-2 focus:ring-navy-800 outline-none">
+            <button class="bg-navy-800 text-white px-6 py-3 rounded-r-xl hover:bg-navy-900 transition-all">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-gray-400 text-sm">(c) 2026 Marvel Travels. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/marvel.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-out-quad'
+    });
+  </script>
+</body>
+
+</html>

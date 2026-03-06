@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bali Island Retreat | Marvel Travels</title>
+  <link rel="icon" type="image/png" href="../../assets/images/marvel_travel.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              700: "#1e40af",
+              800: "#2563eb",
+              900: "#1e3a8a",
+            },
+            amber: {
+              50: "#f8fafc",
+              100: "#f1f5f9",
+              200: "#e2e8f0",
+              300: "#cbd5e1",
+              400: "#60a5fa",
+              500: "#3b82f6",
+              600: "#2563eb",
+              700: "#1d4ed8",
+            },
+            gold: "#3b82f6",
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/css/tour-styles.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+  <!-- Simple Navbar -->
+  <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200/50" aria-label="Primary navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="../../index.html" class="flex items-center space-x-3 group">
+          <div class="bg-navy-800 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-300">
+            <img src="../../assets/images/marvel_travel.png" alt="Marvel Travels" class="h-8 w-8 invert" />
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-navy-900">MARVEL
+            <span class="text-gold underline decoration-gold decoration-2 underline-offset-4">TRAVELS</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-10">
+          <a href="../../index.html"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Home</a>
+          <a href="../destinations.html"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Destinations</a>
+          <a href="../../index.html#about"
+            class="nav-link-pill text-navy-900 hover:text-amber-500 font-semibold transition-colors">Why Us</a>
+          <div class="relative custom-currency-dropdown group z-50">
+            <button type="button"
+              class="currency-btn flex items-center space-x-1 bg-slate-50 hover:bg-slate-100 text-navy-900 font-bold py-2 px-3 rounded-xl transition-all border border-gray-200 shadow-sm">
+              <span class="currency-label text-sm">USD ($)</span>
+              <i class="fas fa-chevron-down text-[10px] opacity-70"></i>
+            </button>
+            <div
+              class="currency-menu dropdown-menu absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-xl border border-gray-100 origin-top-right">
+              <div class="p-2 space-y-1">
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="USD">
+                  USD ($)
+                </button>
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="EUR">
+                  EUR (€)
+                </button>
+                <button
+                  class="currency-option w-full text-left px-3 py-2 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                  data-value="GBP">
+                  GBP (£)
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="authDesktop" class="flex items-center space-x-4 pl-6 border-l border-gray-200">
+            <a href="../auth/login.html" class="text-navy-900 font-bold hover:text-navy-800">Sign In</a>
+            <a href="../auth/signup.html"
+              class="bg-navy-800 text-white px-8 py-3 rounded-full font-bold hover:bg-navy-900 shadow-lg shadow-navy-900/20 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-button" class="md:hidden text-navy-900 p-2">
+          <i class="fas fa-bars-staggered text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu"
+        class="hidden md:hidden pb-6 pt-4 border-t border-gray-200/50 absolute w-full bg-white/95 backdrop-blur-xl shadow-2xl left-0 top-full z-[100]">
+        <div class="flex flex-col space-y-4 px-4">
+          <a href="../../index.html"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Home</a>
+          <a href="../destinations.html"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Destinations</a>
+          <a href="../../index.html#about"
+            class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Why Us</a>
+          <hr class="border-gray-200" />
+          <div id="authMobile" class="flex flex-col space-y-4">
+            <a href="../auth/login.html"
+              class="nav-link-pill text-navy-900 font-bold hover:text-amber-500 transition-colors">Sign In</a>
+            <a href="../auth/signup.html"
+              class="bg-navy-800 text-white text-center px-6 py-3 rounded-full font-bold hover:bg-navy-900 transition-all active:scale-95">Sign
+              Up</a>
+          </div>
+
+          <div class="border-t border-gray-200 pt-4 mt-2">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Currency</label>
+            <div class="relative custom-currency-dropdown z-50">
+              <button type="button"
+                class="currency-btn w-full flex items-center justify-between bg-slate-50 border border-gray-200 rounded-xl px-4 py-3 hover:bg-slate-100 transition-colors focus:ring-2 focus:ring-navy-800">
+                <span class="currency-label font-bold text-navy-900">USD ($)</span>
+                <i class="fas fa-chevron-down text-gray-400"></i>
+              </button>
+              <div
+                class="currency-menu mt-2 bg-white rounded-xl shadow-md border border-gray-100 opacity-0 scale-95 hidden transition-all origin-top">
+                <div class="p-2 space-y-1">
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="USD">
+                    USD ($)
+                  </button>
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="EUR">
+                    EUR (€)
+                  </button>
+                  <button
+                    class="currency-option w-full text-left px-3 py-3 text-sm font-bold text-gray-600 hover:text-navy-900 hover:bg-amber-50 rounded-lg transition-colors"
+                    data-value="GBP">
+                    GBP (£)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 z-10 hero-overlay"></div>
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80&w=2000"
+        class="w-full h-full object-cover" />
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <div class="max-w-3xl animate-float" data-aos="fade-up">
+        <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-8 text-shadow-glow">
+          Bali
+          <span class="text-white">Island Retreat</span>
+        </h1>
+        <p class="text-lg md:text-xl text-white mb-12 max-w-xl leading-relaxed text-shadow-glow">
+          Unwind in Bali with lush jungle scenery, private villa comfort, and
+          curated wellness experiences across the island's most serene
+          escapes.
+        </p>
+        <div class="flex flex-wrap items-center gap-6 text-white/90">
+          <div class="flex items-center bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+            <i class="fas fa-clock mr-2 text-white"></i>
+            <span class="font-bold">6 Days</span>
+          </div>
+          <div class="flex items-center bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+            <i class="fas fa-user-group mr-2 text-white"></i>
+            <span class="font-bold">Max 10 People</span>
+          </div>
+          <div class="flex items-center bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+            <i class="fas fa-star mr-2 text-white"></i>
+            <span class="font-bold">4.9 (147 reviews)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <!-- Content Left -->
+      <div class="lg:col-span-2 space-y-12">
+        <section>
+          <h2 class="text-3xl font-black text-navy-900 mb-6">
+            Tropical Wellness and Culture
+          </h2>
+          <p class="text-lg text-slate-600 leading-relaxed mb-8">
+            This Bali journey blends premium relaxation with cultural
+            immersion, including temple visits, private beach time, and guided
+            nature experiences in Ubud and beyond.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <div
+              class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center text-center hover-lift"
+              data-aos="fade-up" data-aos-delay="100">
+              <i class="fas fa-spa text-2xl text-amber-500 mb-3"></i>
+              <span class="font-bold text-navy-900">Spa Rituals</span>
+            </div>
+            <div
+              class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center text-center hover-lift"
+              data-aos="fade-up" data-aos-delay="200">
+              <i class="fas fa-umbrella-beach text-2xl text-amber-500 mb-3"></i>
+              <span class="font-bold text-navy-900">Private Beaches</span>
+            </div>
+            <div
+              class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center text-center hover-lift"
+              data-aos="fade-up" data-aos-delay="300">
+              <i class="fas fa-leaf text-2xl text-amber-500 mb-3"></i>
+              <span class="font-bold text-navy-900">Nature Trails</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-3xl font-black text-navy-900 mb-8">
+            Tour Itinerary
+          </h2>
+          <div class="space-y-8">
+            <div class="timeline-item" data-aos="fade-left">
+              <h4 class="text-xl font-bold text-navy-900 mb-2">
+                Day 1: Arrival and Ubud Welcome
+              </h4>
+              <p class="text-slate-500">
+                Private airport transfer to your Ubud villa and evening
+                Balinese welcome dinner with live performances.
+              </p>
+            </div>
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="100">
+              <h4 class="text-xl font-bold text-navy-900 mb-2">
+                Day 2: Temples and Rice Terraces
+              </h4>
+              <p class="text-slate-500">
+                Guided sunrise visit to iconic temples, followed by a curated
+                route through Tegalalang rice terraces.
+              </p>
+            </div>
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+              <h4 class="text-xl font-bold text-navy-900 mb-2">
+                Day 3: Coastal Escape
+              </h4>
+              <p class="text-slate-500">
+                Transfer to the southern coast for beach club relaxation,
+                sunset dinner, and optional surfing session.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Booking Sidebar -->
+      <div class="lg:col-span-1" data-aos="fade-left" data-aos-delay="300">
+        <div
+          class="bg-white p-8 rounded-[2.5rem] shadow-2xl shadow-navy-900/10 border border-gray-100 lg:sticky lg:top-28">
+          <div class="mb-8">
+            <span class="text-slate-400 text-sm font-bold uppercase tracking-widest block mb-1">Price from</span>
+            <div class="flex items-baseline space-x-2">
+              <span class="text-4xl font-black text-navy-900" data-base-price="1740">$1,740</span>
+              <span class="text-slate-400">/ person</span>
+            </div>
+          </div>
+
+          <form id="bookingForm" class="space-y-6">
+            <div class="space-y-2">
+              <label class="block text-sm font-bold text-navy-900">Departure Date</label>
+              <input type="date"
+                class="w-full bg-slate-50 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-navy-800 outline-none transition-all font-medium" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-bold text-navy-900">Number of Travelers</label>
+              <select id="guestSelect"
+                class="w-full bg-slate-50 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-navy-800 outline-none transition-all font-medium appearance-none cursor-pointer">
+                <option value="1">1 Person</option>
+                <option value="2" selected>2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-bold text-navy-900">Airline Preference</label>
+              <select id="airlineSelect"
+                class="w-full bg-slate-50 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-navy-800 outline-none transition-all font-medium appearance-none cursor-pointer">
+                <option value="0" data-base-addon="0" selected>
+                  Garuda Indonesia (Included)
+                </option>
+                <option value="160" data-base-addon="160">
+                  Singapore Airlines (+<span data-base-price="160">$160</span>/person)
+                </option>
+                <option value="140" data-base-addon="140">
+                  Qatar Airways (+<span data-base-price="140">$140</span>/person)
+                </option>
+                <option value="120" data-base-addon="120">
+                  Emirates (+<span data-base-price="120">$120</span>/person)
+                </option>
+              </select>
+            </div>
+
+            <div id="hotelSelectSlot"></div>
+
+            <div class="pt-6 border-t border-gray-100 flex justify-between items-center mb-6">
+              <span class="font-bold text-navy-900">Total Price</span>
+              <span id="totalPrice" class="text-2xl font-black text-navy-900">$3,480</span>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-4 rounded-xl shadow-xl shadow-amber-500/20 transition-all active:scale-95 flex items-center justify-center space-x-3">
+              <i class="fas fa-credit-card"></i>
+              <span>Secure Checkout</span>
+            </button>
+          </form>
+
+          <div class="mt-8 space-y-4">
+            <div class="flex items-center text-sm text-slate-500">
+              <i class="fas fa-shield-check text-green-500 mr-2"></i>
+              <span>Free cancellation up to 48h before</span>
+            </div>
+            <div class="flex items-center text-sm text-slate-500">
+              <i class="fas fa-medal text-amber-500 mr-2"></i>
+              <span>Wellness and spa access included</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mock Payment Modal -->
+  <div id="paymentModal"
+    class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-navy-900/60 backdrop-blur-md p-4">
+    <div class="bg-white w-full max-w-md rounded-[2.5rem] shadow-2xl overflow-hidden animate-up">
+      <div class="p-8">
+        <div class="flex justify-between items-start mb-8">
+          <div>
+            <h3 class="text-2xl font-black text-navy-900">Secure Payment</h3>
+            <p class="text-slate-500 text-sm">Bali Island Retreat</p>
+          </div>
+          <button id="closeModal" class="text-slate-400 hover:text-navy-900">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+
+        <div class="mb-8 p-4 bg-slate-50 rounded-2xl flex items-center justify-between">
+          <span class="font-bold text-navy-900">Total to pay</span>
+          <span id="modalTotal" class="text-xl font-black text-navy-900">$3,480</span>
+        </div>
+
+        <form id="paymentForm" class="space-y-4">
+          <div class="space-y-2 pb-2">
+            <label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Select Card Type</label>
+            <div class="flex space-x-3">
+              <label class="flex-1 cursor-pointer">
+                <input type="radio" name="card_type" value="visa" class="peer sr-only" checked />
+                <div
+                  class="py-2 border-2 border-slate-100 rounded-xl flex justify-center items-center peer-checked:border-navy-800 peer-checked:text-navy-800 text-slate-400 hover:border-slate-200 transition-all">
+                  <i class="fab fa-cc-visa text-2xl"></i>
+                </div>
+              </label>
+              <label class="flex-1 cursor-pointer">
+                <input type="radio" name="card_type" value="mastercard" class="peer sr-only" />
+                <div
+                  class="py-2 border-2 border-slate-100 rounded-xl flex justify-center items-center peer-checked:border-navy-800 peer-checked:text-navy-800 text-slate-400 hover:border-slate-200 transition-all">
+                  <i class="fab fa-cc-mastercard text-2xl"></i>
+                </div>
+              </label>
+              <label class="flex-1 cursor-pointer">
+                <input type="radio" name="card_type" value="amex" class="peer sr-only" />
+                <div
+                  class="py-2 border-2 border-slate-100 rounded-xl flex justify-center items-center peer-checked:border-navy-800 peer-checked:text-navy-800 text-slate-400 hover:border-slate-200 transition-all">
+                  <i class="fab fa-cc-amex text-2xl"></i>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Cardholder Name</label>
+            <input type="text" placeholder="John Doe" required
+              class="w-full border-b-2 border-slate-100 focus:border-navy-800 outline-none pb-2 font-bold transition-all placeholder:text-slate-200" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Card Number</label>
+            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required
+              class="w-full border-b-2 border-slate-100 focus:border-navy-800 outline-none pb-2 font-bold transition-all placeholder:text-slate-200" />
+          </div>
+          <div class="grid grid-cols-2 gap-8">
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Expiry (MM/YY)</label>
+              <input type="text" placeholder="MM/YY" maxlength="5" required
+                class="w-full border-b-2 border-slate-100 focus:border-navy-800 outline-none pb-2 font-bold transition-all placeholder:text-slate-200" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">CVC</label>
+              <input type="password" placeholder="***" maxlength="3" required
+                class="w-full border-b-2 border-slate-100 focus:border-navy-800 outline-none pb-2 font-bold transition-all placeholder:text-slate-200" />
+            </div>
+          </div>
+          <button type="submit"
+            class="w-full bg-navy-800 text-white font-black py-5 rounded-2xl mt-8 shadow-xl shadow-navy-900/20 active:scale-95 transition-all">
+            Pay & Confirm Booking
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Screen -->
+  <div id="successScreen" class="fixed inset-0 z-[110] hidden flex items-center justify-center bg-navy-900 p-4">
+    <div class="text-center max-w-sm">
+      <div
+        class="w-24 h-24 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-amber-500/40 animate-bounce">
+        <i class="fas fa-check text-4xl text-white"></i>
+      </div>
+      <h2 class="text-4xl font-black text-white mb-4">Trip Confirmed!</h2>
+      <p class="text-blue-100 mb-12">
+        Your Bali Island Retreat booking is confirmed. Full travel details and
+        local recommendations are on the way to your email.
+      </p>
+      <a href="../../index.html"
+        class="inline-block bg-white text-navy-900 font-black px-12 py-4 rounded-full hover:bg-amber-500 hover:text-white transition-all">Back
+        to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    const pricePerPersonBase = 1740;
+    let currentRate = window.getCurrencyData
+      ? window.getCurrencyData().rate
+      : 1;
+    let currentSymbol = window.getCurrencyData
+      ? window.getCurrencyData().symbol
+      : "$";
+
+    const guestSelect = document.getElementById("guestSelect");
+    const airlineSelect = document.getElementById("airlineSelect");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const modalTotalEl = document.getElementById("modalTotal");
+    const bookingForm = document.getElementById("bookingForm");
+    const paymentModal = document.getElementById("paymentModal");
+    const paymentForm = document.getElementById("paymentForm");
+    const successScreen = document.getElementById("successScreen");
+    const closeModal = document.getElementById("closeModal");
+
+    function getHotelAddon() {
+      const hotelSelect = document.getElementById("hotelSelect");
+      if (!hotelSelect) return 0;
+      const opt = hotelSelect.options[hotelSelect.selectedIndex];
+      return opt ? parseInt(opt.getAttribute("data-base-addon") || 0) : 0;
+    }
+
+    function updatePrice() {
+      const count = parseInt(guestSelect.value);
+      const selectedOption =
+        airlineSelect.options[airlineSelect.selectedIndex];
+      const baseAddon = selectedOption
+        ? parseInt(selectedOption.getAttribute("data-base-addon") || 0)
+        : 0;
+      const hotelAddon = getHotelAddon();
+
+      const totalBase = (pricePerPersonBase + baseAddon + hotelAddon) * count;
+      const converted = (totalBase * currentRate).toLocaleString(undefined, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      });
+
+      const formatted = `${currentSymbol}${converted}`;
+      totalPriceEl.textContent = formatted;
+      modalTotalEl.textContent = formatted;
+    }
+
+    // Bind hotel select when it becomes available
+    window.addEventListener("hotelSelectReady", () => {
+      const hotelSelect = document.getElementById("hotelSelect");
+      if (hotelSelect) {
+        hotelSelect.addEventListener("change", updatePrice);
+        updatePrice();
+      }
+    });
+
+    window.addEventListener("currencyChanged", (e) => {
+      currentRate = e.detail.data.rate;
+      currentSymbol = e.detail.data.symbol;
+
+      const formatAddon = (val) => {
+        if (val === 0) return "Garuda Indonesia (Included)";
+        const amt = (val * currentRate).toLocaleString(undefined, {
+          maximumFractionDigits: 0,
+        });
+        let name = "Singapore Airlines";
+        if (val === 140) name = "Qatar Airways";
+        if (val === 120) name = "Emirates";
+        return `${name} (+${currentSymbol}${amt}/person)`;
+      };
+
+      Array.from(airlineSelect.options).forEach((opt) => {
+        const base = parseInt(opt.getAttribute("data-base-addon") || 0);
+        opt.textContent = formatAddon(base);
+      });
+
+      updatePrice();
+    });
+
+    guestSelect.addEventListener("change", updatePrice);
+    airlineSelect.addEventListener("change", updatePrice);
+
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      paymentModal.classList.remove("hidden");
+    });
+
+    closeModal.addEventListener("click", () => {
+      paymentModal.classList.add("hidden");
+    });
+
+    paymentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector("button");
+      btn.innerHTML =
+        '<i class="fas fa-circle-notch fa-spin"></i> Processing...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        paymentModal.classList.add("hidden");
+        successScreen.classList.remove("hidden");
+      }, 2000);
+    });
+  </script>
+  <!-- Footer -->
+  <footer class="bg-white pt-24 pb-12 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 lg:col-span-1">
+          <a href="../../index.html" class="flex items-center space-x-3 mb-8">
+            <img src="../../assets/images/marvel_travel.png" class="h-10 w-10" />
+            <span class="text-xl font-black text-navy-900 tracking-tighter uppercase">Marvel <span
+                class="text-amber-500">Travels</span></span>
+          </a>
+          <p class="text-gray-500 leading-relaxed">
+            Curating legendary travel experiences for sophisticated
+            adventurers worldwide.
+          </p>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Destinations</h5>
+          <ul class="space-y-4 text-gray-500">
+            <li>
+              <a href="../../index.html#destinations" class="hover:text-amber-500 transition-colors">Europe</a>
+            </li>
+            <li>
+              <a href="../../index.html#destinations" class="hover:text-amber-500 transition-colors">Asia Minor</a>
+            </li>
+            <li>
+              <a href="../../index.html#destinations" class="hover:text-amber-500 transition-colors">Americas</a>
+            </li>
+            <li>
+              <a href="../../index.html#destinations" class="hover:text-amber-500 transition-colors">Arctic Circle</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Company</h5>
+          <ul class="space-y-4 text-gray-500">
+            <li>
+              <a href="#" class="hover:text-amber-500 transition-colors">About Us</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-amber-500 transition-colors">Impact</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-amber-500 transition-colors">Careers</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-amber-500 transition-colors">Press</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-navy-900 font-bold mb-8">Newsletter</h5>
+          <p class="text-gray-500 mb-6 font-medium">
+            Get exclusive offers & travel guides.
+          </p>
+          <div class="flex">
+            <input type="text" placeholder="Email address"
+              class="bg-gray-100 border-none rounded-l-xl px-4 py-3 w-full focus:ring-2 focus:ring-navy-800 outline-none" />
+            <button class="bg-navy-800 text-white px-6 py-3 rounded-r-xl hover:bg-navy-900 transition-all">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-gray-400 text-sm">
+          (c) 2026 Marvel Travels. All rights reserved.
+        </p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-gray-400 hover:text-navy-900 transition-colors"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/marvel.js"></script>
+  <script src="../../assets/js/tour-upgrades.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: "ease-out-quad",
+    });
+  </script>
+</body>
+
+</html>
